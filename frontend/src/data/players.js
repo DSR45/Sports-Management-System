@@ -1,0 +1,80 @@
+export const players = [
+  {
+    id: 1,
+    name: "Rahul Sharma",
+    email: "rahul@university.edu",
+    reg: "2024CSE017",
+    position: "Outside Hitter",
+    year: 2,
+    height: 183,
+    phone: "9876543210",
+    status: "SHORTLISTED",
+    score: 47,
+    evaluated: true
+  },
+  {
+    id: 2,
+    name: "Aman Singh",
+    email: "aman@university.edu",
+    reg: "2024CSE024",
+    position: "Setter",
+    year: 2,
+    height: 178,
+    phone: "9812345678",
+    status: "PENDING",
+    score: null,
+    evaluated: false
+  },
+  {
+    id: 3,
+    name: "Karan Mehta",
+    email: "karan@university.edu",
+    reg: "2024CSE031",
+    position: "Middle Blocker",
+    year: 1,
+    height: 190,
+    phone: "9898989898",
+    status: "SELECTED",
+    score: 53,
+    evaluated: true
+  },
+  {
+    id: 4,
+    name: "Arjun Verma",
+    email: "arjun@university.edu",
+    reg: "2024CSE042",
+    position: "Opposite",
+    year: 2,
+    height: 186,
+    phone: "9765432109",
+    status: "PENDING",
+    score: null,
+    evaluated: false
+  },
+  {
+    id: 5,
+    name: "Dev Patel",
+    email: "dev@university.edu",
+    reg: "2024CSE051",
+    position: "Libero",
+    year: 1,
+    height: 174,
+    phone: "9876501234",
+    status: "REJECTED",
+    score: 31,
+    evaluated: true
+  },
+  {
+    id: 6,
+    name: "Rohan Kapoor",
+    email: "rohan@university.edu",
+    reg: "2024CSE063",
+    position: "Setter",
+    year: 2,
+    height: 181,
+    phone: "9988776655",
+    status: "SHORTLISTED",
+    score: 45,
+    evaluated: true
+  }
+];
