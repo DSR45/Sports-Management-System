@@ -1,7 +1,5 @@
 import { useAuth } from '../../context/AuthContext';
 import { useLocation } from 'react-router-dom';
-import { Bell, Settings } from 'lucide-react';
-
 export default function Topbar() {
   const { user } = useAuth();
   const location = useLocation();
@@ -42,14 +40,6 @@ export default function Topbar() {
       </div>
 
       <div className="top-actions">
-        <button className="icon-button">
-          <Bell size={18} />
-          <span className="notification-dot"></span>
-        </button>
-
-        <button className="icon-button">
-          <Settings size={18} />
-        </button>
         <div className="user-chip">
           <div className="avatar">{getInitials(user?.name)}</div>
           <div className="user-text">

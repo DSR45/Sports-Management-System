@@ -46,8 +46,23 @@ export const handleApiError = (error, defaultMessage = 'An error occurred', opti
       break;
 
     case 401:
-      // Unauthorized - Token expired or invalid
-      // Don't show toast, let interceptor handle redirect
+      // Unauthorized - for login attempts show a proper message, otherwise let interceptor redirect
+      const isLoginRequest = error.config?.url?.includes('/auth/login');
+      const loginMessage = data.message || 'Invalid email or password. Please try again.';
+
+      if (isLoginRequest) {
+        if (showToast && !silent) {
+          toast.error(loginMessage, {
+            toastId: 'login-invalid-credentials'
+          });
+        }
+        return {
+          message: loginMessage,
+          status: 401,
+          errors: {}
+        };
+      }
+
       return {
         message: 'Unauthorized',
         status: 401,
