@@ -1,108 +1,71 @@
+import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import {
+  Volleyball,
   LayoutDashboard,
-  UserRound,
+  User,
   ClipboardCheck,
-  Trophy,
+  TrendingUp,
   Megaphone,
   Users,
-  LogOut,
-  Volleyball
-} from "lucide-react";
+  LogOut
+} from 'lucide-react';
 
-import { Link, useLocation } from "react-router-dom";
-
-export default function Sidebar({ role }) {
+export default function Sidebar() {
   const location = useLocation();
+  const { isAdmin, logout, user } = useAuth();
 
-  const playerLinks = [
-    {
-      path: "/player",
-      label: "Dashboard",
-      icon: LayoutDashboard
-    },
-    {
-      path: "/player/profile",
-      label: "My Profile",
-      icon: UserRound
-    },
-    {
-      path: "/player/evaluation",
-      label: "My Evaluation",
-      icon: ClipboardCheck
-    },
-    {
-      path: "/player/status",
-      label: "Trial Status",
-      icon: Trophy
-    },
-    {
-      path: "/player/announcements",
-      label: "Announcements",
-      icon: Megaphone
-    }
+  const isActive = (path) => location.pathname === path;
+  const playerNavItems = [
+    { path: '/player', label: 'Dashboard', icon: LayoutDashboard },
+    { path: '/player/profile', label: 'Profile', icon: User },
+    { path: '/player/evaluation', label: 'Evaluation', icon: ClipboardCheck },
+    { path: '/player/trial-status', label: 'Trial Status', icon: TrendingUp },
+    { path: '/player/announcements', label: 'Announcements', icon: Megaphone }
   ];
 
-  const adminLinks = [
-    {
-      path: "/admin",
-      label: "Dashboard",
-      icon: LayoutDashboard
-    },
-    {
-      path: "/admin/players",
-      label: "Players",
-      icon: Users
-    },
-    {
-      path: "/admin/announcements",
-      label: "Announcements",
-      icon: Megaphone
-    }
+  const adminNavItems = [
+    { path: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+    { path: '/admin/players', label: 'Players', icon: Users },
+    { path: '/admin/announcements', label: 'Announcements', icon: Megaphone }
   ];
 
-  const links = role === "admin" ? adminLinks : playerLinks;
-
+  const navItems = isAdmin ? adminNavItems : playerNavItems;
   return (
     <aside className="sidebar">
       <div className="brand">
         <div className="brand-mark">
-          <Volleyball size={23} />
+          <Volleyball size={24} />
         </div>
-
         <div>
           <strong>MUJ Volleyball</strong>
-          <span>Trial Management</span>
+          <span>MANIPAL UNIVERSITY JAIPUR</span>
         </div>
       </div>
 
-      <div className="nav-label">MENU</div>
-
       <nav>
-        {links.map((link) => {
-          const Icon = link.icon;
-
-          return (
-            <Link
-              key={link.path}
-              to={link.path}
-              className={
-                location.pathname === link.path
-                  ? "nav-item active"
-                  : "nav-item"
-              }
-            >
-              <Icon size={19} />
-              <span>{link.label}</span>
-            </Link>
-          );
-        })}
+        <div className="nav-label">MENU</div>
+        {navItems.map((item) => (
+          <Link
+            key={item.path}
+            to={item.path}
+            className={`nav-item ${isActive(item.path) ? 'active' : ''}`}
+          >
+            <item.icon size={18} />
+            <span>{item.label}</span>
+          </Link>
+        ))}
       </nav>
 
       <div className="sidebar-bottom">
-        <Link to="/login" className="nav-item">
-          <LogOut size={19} />
+        <button
+          onClick={logout}
+          className="nav-item"
+          style={{ width: '100%', border: 'none', background: 'transparent', textAlign: 'left' }}
+        >
+          <LogOut size={18} />
           <span>Logout</span>
-        </Link>
+        </button>
       </div>
     </aside>
   );

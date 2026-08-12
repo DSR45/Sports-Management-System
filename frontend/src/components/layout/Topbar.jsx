@@ -1,37 +1,60 @@
-import { Bell } from "lucide-react";
+import { useAuth } from '../../context/AuthContext';
+import { useLocation } from 'react-router-dom';
+import { Bell, Settings } from 'lucide-react';
 
-export default function Topbar({ role, title }) {
+export default function Topbar() {
+  const { user } = useAuth();
+  const location = useLocation();
+
+  const getPageTitle = () => {
+    const path = location.pathname;
+    if (path.includes('/admin')) {
+      if (path === '/admin') return 'Dashboard';
+      if (path.includes('players')) return 'Player Management';
+      if (path.includes('announcements')) return 'Announcements';
+    } else {
+      if (path === '/player') return 'Dashboard';
+      if (path.includes('profile')) return 'My Profile';
+      if (path.includes('evaluation')) return 'My Evaluation';
+      if (path.includes('trial-status')) return 'Trial Status';
+      if (path.includes('announcements')) return 'Announcements';
+    }
+    return 'Dashboard';
+  };
+
+  const getInitials = (name) => {
+    if (!name) return 'U';
+    return name
+      .split(' ')
+      .map(n => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
+
   return (
     <header className="topbar">
       <div>
         <span className="eyebrow">
-          {role === "admin" ? "ADMIN PORTAL" : "PLAYER PORTAL"}
+          {user?.role === 'ADMIN' ? 'ADMIN PANEL' : 'PLAYER PORTAL'}
         </span>
-
-        <h2>{title}</h2>
+        <h2>{getPageTitle()}</h2>
       </div>
 
       <div className="top-actions">
         <button className="icon-button">
-          <Bell size={19} />
-          <span className="notification-dot" />
+          <Bell size={18} />
+          <span className="notification-dot"></span>
         </button>
 
+        <button className="icon-button">
+          <Settings size={18} />
+        </button>
         <div className="user-chip">
-          <div className="avatar">
-            {role === "admin" ? "AD" : "RS"}
-          </div>
-
+          <div className="avatar">{getInitials(user?.name)}</div>
           <div className="user-text">
-            <strong>
-              {role === "admin" ? "Admin User" : "Rahul Sharma"}
-            </strong>
-
-            <span>
-              {role === "admin"
-                ? "Administrator"
-                : "Outside Hitter"}
-            </span>
+            <strong>{user?.name}</strong>
+            <span>{user?.email}</span>
           </div>
         </div>
       </div>

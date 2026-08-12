@@ -1,29 +1,42 @@
-
+import { useState } from 'react';
 import { Link, useNavigate } from "react-router-dom";
-import { Volleyball } from "lucide-react";
+import { Volleyball, Eye, EyeOff } from "lucide-react";
+import { useAuth } from '../../context/AuthContext';
 
 export default function Login() {
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const { login } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [formData, setFormData] = useState({
+    email: '',
+    password: ''
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleLogin = async (e) => {
     e.preventDefault();
+    setLoading(true);
 
-    const email = e.target.email.value;
-    const password = e.target.password.value;
-
-    // Temporary test credentials
-    if (
-      email === "admin@sportsmuj.com" &&
-      password === "Admin@muj2026_Test"
-    ) {
-      navigate("/admin");
-    } else if (
-      email === "rahul.sharma@gmail.com" &&
-      password === "player123"
-    ) {
-      navigate("/player");
-    } else {
-      alert("Invalid email or password");
+    try {
+      const user = await login(formData.email, formData.password);
+      // Redirect based on role
+      if (user.role === 'ADMIN') {
+        navigate('/admin');
+      } else {
+        navigate('/player');
+      }
+    } catch (error) {
+      console.error('Login failed:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -35,56 +48,94 @@ export default function Login() {
           <Volleyball size={28} />
         </div>
 
-        <span className="eyebrow">
-          MUJ VOLLEYBALL
-        </span>
 
+
+
+
+        <span className="eyebrow">MUJ VOLLEYBALL</span>
         <h1>Welcome back</h1>
 
         <p>
-          Sign in to manage your volleyball trial.
+          Sign in to manage your volleyball trial application.
         </p>
 
         <form onSubmit={handleLogin}>
 
           <label className="field">
-            <span>Email</span>
+            <span>Email Address</span>
             <input
               name="email"
               type="email"
               placeholder="you@university.edu"
+              value={formData.email}
+              onChange={handleChange}
               required
+              disabled={loading}
+              autoComplete="email"
             />
           </label>
 
           <label className="field">
             <span>Password</span>
-            <input
+            <div style={{ position: 'relative' }}>
+              <input
               name="password"
-              type="password"
+                type={showPassword ? "text" : "password"}
               placeholder="••••••••"
+                value={formData.password}
+                onChange={handleChange}
               required
+                disabled={loading}
+                autoComplete="current-password"
+                style={{ paddingRight: '40px' }}
             />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  border: 'none',
+                  background: 'none',
+                  cursor: 'pointer',
+                  color: '#8792a2',
+                  display: 'flex',
+                  alignItems: 'center'
+                }}
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
+        </div>
           </label>
 
           <button
             type="submit"
-            className="primary auth-button"
+            className={`primary auth-button ${loading ? 'button-loading' : ''}`}
+            disabled={loading}
           >
-            Sign In
+            {loading ? 'Signing in...' : 'Sign In'}
           </button>
 
         </form>
 
         <div className="auth-footer">
           Don't have an account?
-          <Link to="/register">
-            Register
-          </Link>
+
+
+
+          <Link to="/register">Register here</Link>
+        </div>
+    </div>
+
+
+
+
+
         </div>
 
-      </div>
-    </div>
+
+
   );
 }
-
